@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Montserrat, JetBrains_Mono } from "next/font/google";
-import { Toaster } from "@/components/ui/sonner";
 import { LocaleProvider } from "@/lib/i18n";
 import "./globals.css";
 
@@ -35,7 +34,6 @@ export default function RootLayout({
       >
         <LocaleProvider>
           {children}
-          <Toaster />
         </LocaleProvider>
       </body>
     </html>
