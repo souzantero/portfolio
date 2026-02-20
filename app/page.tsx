@@ -1,18 +1,27 @@
+"use client";
+
 import { Logo } from "@/components/logo";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { useLocale } from "@/lib/i18n";
 
 export default function CVPage() {
+  const { t } = useLocale();
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
       <header className="border-b border-foreground/10">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Logo size="md" />
-          <a
-            href="#contato"
-            className="text-sm font-semibold uppercase tracking-widest hover:opacity-60 transition-opacity"
-          >
-            Contato
-          </a>
+          <div className="flex items-center gap-6">
+            <LanguageSwitcher />
+            <a
+              href="#contato"
+              className="text-sm font-semibold uppercase tracking-widest hover:opacity-60 transition-opacity"
+            >
+              {t.headerContact}
+            </a>
+          </div>
         </div>
       </header>
 
@@ -26,17 +35,17 @@ export default function CVPage() {
               className="w-40 h-40 md:w-48 md:h-48 rounded-full mx-auto object-cover border-2 border-foreground/10"
             />
             <h1 className="text-3xl md:text-5xl font-bold uppercase tracking-tight leading-tight">
-              Consultor de Tecnologia
+              {t.heroTitle1}
               <br />
               <span className="text-foreground/60">
-                Arquiteto e Engenheiro de Software & IA
+                {t.heroTitle2}
               </span>
             </h1>
             <p className="text-lg md:text-xl text-foreground/60 max-w-2xl mx-auto leading-relaxed">
-              Consultoria Estratégica e Design de Sistemas Inteligentes
+              {t.heroSubtitle}
             </p>
             <p className="text-sm uppercase tracking-widest text-foreground/30">
-              Curitiba, PR — Brasil
+              {t.heroLocation}
             </p>
           </div>
         </div>
@@ -47,53 +56,31 @@ export default function CVPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto space-y-8">
             <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight">
-              Sobre.
+              {t.aboutHeading}
             </h2>
             <div className="space-y-6 text-lg text-foreground/60 leading-relaxed">
+              <p>{t.aboutP1}</p>
+              <p>{t.aboutP2}</p>
+              <p>{t.aboutP3}</p>
               <p>
-                Atuo no desenvolvimento de software desde 2010, construindo uma
-                trajetória que une a vivência prática da infraestrutura à
-                sofisticação da arquitetura de sistemas. Sou graduado em
-                Análise e Desenvolvimento de Sistemas e pós-graduado em
-                Arquitetura de Software, formação que sustenta minha visão
-                sobre como estruturar soluções digitais resilientes.
-              </p>
-              <p>
-                Minha experiência profissional percorre desde o suporte técnico
-                e helpdesk até o desenvolvimento .NET e mobile (Android). Desde
-                2018, consolidei minha atuação como Full Stack com foco em
-                Back-end, especializando-me em sistemas de alta performance e
-                escalabilidade.
-              </p>
-              <p>
-                Domínio técnico em todo o ciclo de vida de software, incluindo:
+                <span className="text-foreground/80 font-medium">
+                  {t.aboutSkill1Label}
+                </span>{" "}
+                {t.aboutSkill1}
               </p>
               <p>
                 <span className="text-foreground/80 font-medium">
-                  Arquitetura e Escala:
+                  {t.aboutSkill2Label}
                 </span>{" "}
-                Design de APIs, Mensageria, Cache, Bancos de Dados (SQL/NoSQL)
-                e Refatoração de sistemas legados.
+                {t.aboutSkill2}
               </p>
               <p>
                 <span className="text-foreground/80 font-medium">
-                  Engenharia e Qualidade:
+                  {t.aboutSkill3Label}
                 </span>{" "}
-                Cloud Computing, DevOps, TDD e Observabilidade.
+                {t.aboutSkill3}
               </p>
-              <p>
-                <span className="text-foreground/80 font-medium">
-                  Engenharia de IA:
-                </span>{" "}
-                RAG, Evals, Engenharia de Contexto, Skills, Tools, MCPs,
-                Agentes Inteligentes e Arquiteturas de Automação.
-              </p>
-              <p>
-                Atualmente, direciono esse background de engenharia para a
-                Engenharia de IA, unindo o rigor da arquitetura de software
-                tradicional ao potencial da IA Generativa para transformar
-                fluxos operacionais.
-              </p>
+              <p>{t.aboutP4}</p>
             </div>
           </div>
         </div>
@@ -104,13 +91,13 @@ export default function CVPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto space-y-16">
             <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight">
-              Projetos.
+              {t.projectsHeading}
             </h2>
             <div className="space-y-16">
               <div className="space-y-6">
                 <div className="space-y-4">
                   <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                    2025 — Presente · PINE + A4 Tech + Datasoul
+                    {t.dealDeskDate}
                   </p>
                   <h3 className="text-xl font-bold">
                     <a
@@ -123,21 +110,11 @@ export default function CVPage() {
                     </a>
                   </h3>
                   <p className="text-lg text-foreground/60 leading-relaxed">
-                    Produto próprio desenvolvido em parceria com a A4 Tech e a
-                    Datasoul. Plataforma integrada à API Oficial do WhatsApp,
-                    projetada para qualificar leads de forma totalmente
-                    automática com IA generativa.
+                    {t.dealDeskDesc}
                   </p>
                 </div>
                 <div className="space-y-4 text-lg text-foreground/60 leading-relaxed">
-                  <p>
-                    O fluxo é direto: uma campanha de marketing na Meta, Google
-                    ou outra plataforma gera um contato — o sistema intercepta
-                    a mensagem em tempo real e inicia a interação de forma
-                    autônoma. O agente realiza a qualificação completa do lead,
-                    atualiza o CRM e oferece suporte multimodal, entendendo e
-                    respondendo a texto, áudio, imagens, PDFs e vídeos.
-                  </p>
+                  <p>{t.dealDeskP1}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {[
@@ -162,7 +139,7 @@ export default function CVPage() {
               <div className="space-y-6">
                 <div className="space-y-4">
                   <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                    2025 — Presente · PINE
+                    {t.pinePlatformDate}
                   </p>
                   <h3 className="text-xl font-bold">
                     <a
@@ -175,22 +152,11 @@ export default function CVPage() {
                     </a>
                   </h3>
                   <p className="text-lg text-foreground/60 leading-relaxed">
-                    Boilerplate proprietário para criação de plataformas de IA
-                    personalizadas. Funciona como ponto de partida para
-                    clientes que precisam de agentes inteligentes sob medida —
-                    com uma versão aberta para experimentação.
+                    {t.pinePlatformDesc}
                   </p>
                 </div>
                 <div className="space-y-4 text-lg text-foreground/60 leading-relaxed">
-                  <p>
-                    O sistema integra base de conhecimento com busca semântica,
-                    consultas em linguagem natural a bancos SQL, conexões
-                    diretas com ERPs e CRMs e ferramentas embarcadas como
-                    pesquisa web e análise de conteúdo. Arquitetura
-                    multi-tenant com controle granular de acesso, suporte a
-                    múltiplos provedores de IA (OpenAI, Anthropic, Google,
-                    OpenRouter) e infraestrutura totalmente configurável.
-                  </p>
+                  <p>{t.pinePlatformP1}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {[
@@ -217,7 +183,7 @@ export default function CVPage() {
               <div className="space-y-6">
                 <div className="space-y-4">
                   <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                    2024 — Presente · PINE
+                    {t.slimPassDate}
                   </p>
                   <h3 className="text-xl font-bold">
                     <a
@@ -230,41 +196,13 @@ export default function CVPage() {
                     </a>
                   </h3>
                   <p className="text-lg text-foreground/60 leading-relaxed">
-                    Plataforma completa para startup de saúde focada em
-                    emagrecimento com acompanhamento multidisciplinar. O
-                    primeiro desafio foi substituir o Salesforce, que não
-                    atendia às necessidades operacionais da gestão de
-                    atendimentos clínicos.
+                    {t.slimPassDesc}
                   </p>
                 </div>
                 <div className="space-y-4 text-lg text-foreground/60 leading-relaxed">
-                  <p>
-                    Desenvolvi o sistema completo — frontend React, backend
-                    Node.js, PostgreSQL — cobrindo gestão de pacientes,
-                    tratamentos, consultas, prescrições e anotações clínicas.
-                    Também construí um painel para instituições parceiras
-                    acompanharem métricas e dados de tratamento em tempo real.
-                  </p>
-                  <p>
-                    O ponto de virada foi a automação de atendimento via
-                    WhatsApp com IA generativa. A primeira versão, feita com
-                    N8N, esbarrou rápido nas limitações das receitas de bolo.
-                    Foi ali que entendi a complexidade real de trabalhar com IA
-                    — e fui buscar conhecimento de verdade para resolver
-                    desafios que soluções prontas não davam conta. Reescrevi
-                    tudo com LangChain e LangGraph, integrando via Evolution
-                    API um agente LLM capaz de interpretar mensagens,
-                    identificar intenções e executar ações: lembretes de
-                    consulta, confirmação e reagendamento, pesquisas NPS,
-                    atualização de status e escalonamento para atendimento
-                    humano.
-                  </p>
-                  <p>
-                    Arquitetura: RabbitMQ, Redis (cache e memória do LLM),
-                    MongoDB (dados contextuais), Chatwoot (gestão WhatsApp).
-                    Infraestrutura em Hetzner Cloud com Coolify, monitorada com
-                    Prometheus, Grafana e Loki.
-                  </p>
+                  <p>{t.slimPassP1}</p>
+                  <p>{t.slimPassP2}</p>
+                  <p>{t.slimPassP3}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {[
@@ -298,107 +236,73 @@ export default function CVPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto space-y-16">
             <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight">
-              Experiência.
+              {t.experienceHeading}
             </h2>
             <div className="space-y-16">
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  2025 — Presente
+                  {t.exp1Date}
                 </p>
                 <h3 className="text-xl font-bold">
-                  Fundador — PINE
+                  {t.exp1Title}
                 </h3>
                 <p className="text-lg text-foreground/60 leading-relaxed">
-                  Consultoria estratégica de tecnologia e design de sistemas
-                  inteligentes. Arquitetura de soluções de IA sob medida para
-                  empresas que buscam eficiência operacional através de agentes
-                  inteligentes e automação.
+                  {t.exp1Desc}
                 </p>
               </div>
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  2021 — Presente
+                  {t.exp2Date}
                 </p>
                 <h3 className="text-xl font-bold">
-                  Senior Software Engineer — Stefanini Brasil
+                  {t.exp2Title}
                 </h3>
                 <p className="text-lg text-foreground/60 leading-relaxed">
-                  Engenheiro de Software Sênior no projeto NIU, um ecossistema
-                  de soluções para o varejo que integra e-commerce, PDV,
-                  back-office, fiscal, dados e muito mais. Principal frente de
-                  atuação no back-office — novas features, melhorias contínuas,
-                  refinamentos e code reviews. Suporte próximo ao tech lead e
-                  mentoria de desenvolvedores menos experientes. Nos últimos
-                  meses, dedicação a iniciativas estratégicas de contenção de
-                  riscos e sustentação, com foco em escalabilidade, performance
-                  e resiliência.
+                  {t.exp2Desc}
                 </p>
               </div>
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  2018 — 2021
+                  {t.exp3Date}
                 </p>
                 <h3 className="text-xl font-bold">
-                  Software Engineer — Opala Studios
+                  {t.exp3Title}
                 </h3>
                 <p className="text-lg text-foreground/60 leading-relaxed">
-                  Full Stack com foco em backend. Responsável pelo backend de
-                  diversos projetos, incluindo o SuperPads — aplicativo com
-                  mais de 50 milhões de downloads e tráfego global, onde
-                  aprendi a lidar com cache, escalabilidade e performance.
-                  Aprofundamento em Docker, Kubernetes, CI/CD, computação em
-                  nuvem, serverless e monitoramento. Atuação direta com CTO e
-                  tech lead em definições de arquitetura, prioridades e
-                  melhorias técnicas. Consolidação de práticas de TDD
-                  integradas a pipelines de CI/CD.
+                  {t.exp3Desc}
                 </p>
               </div>
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  2016 — 2017
+                  {t.exp4Date}
                 </p>
                 <h3 className="text-xl font-bold">
-                  Mobile Engineer — PlugApps
+                  {t.exp4Title}
                 </h3>
                 <p className="text-lg text-foreground/60 leading-relaxed">
-                  Responsável pelo desenvolvimento do aplicativo de mensagens
-                  Zuk para Android, voltado para empresas — antes mesmo do
-                  lançamento do WhatsApp Business. Aprofundei-me em
-                  comunicação peer-to-peer com WebRTC e atuei como responsável
-                  técnico por um produto inovador dentro de uma startup em fase
-                  inicial.
+                  {t.exp4Desc}
                 </p>
               </div>
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  2013 — 2015
+                  {t.exp5Date}
                 </p>
                 <h3 className="text-xl font-bold">
-                  Web Developer — .NET
+                  {t.exp5Title}
                 </h3>
                 <p className="text-lg text-foreground/60 leading-relaxed">
-                  Atuei em diferentes empresas (Tray Corp, EBS Sistemas,
-                  Pollysoft, BRQ) desenvolvendo aplicações web com HTML, CSS,
-                  JavaScript e C# .NET. Participei de migrações de sistemas
-                  legados, desenvolvimento de plataformas de logística e
-                  ferramentas de e-commerce — experiências que consolidaram
-                  minha base técnica e me expuseram a setores como bancário,
-                  contábil e comércio eletrônico.
+                  {t.exp5Desc}
                 </p>
               </div>
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  2011 — 2012
+                  {t.exp6Date}
                 </p>
                 <h3 className="text-xl font-bold">
-                  Suporte Técnico & Helpdesk
+                  {t.exp6Title}
                 </h3>
                 <p className="text-lg text-foreground/60 leading-relaxed">
-                  Início da trajetória em tecnologia, atuando no Tribunal de
-                  Justiça do Paraná com suporte ao sistema Projudi e na Wipro
-                  com suporte técnico de infraestrutura — formatação,
-                  manutenção de rede, VoIP e participação na implementação da
-                  ISO 27001.
+                  {t.exp6Desc}
                 </p>
               </div>
             </div>
@@ -411,51 +315,51 @@ export default function CVPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto space-y-16">
             <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight">
-              Formação.
+              {t.educationHeading}
             </h2>
             <div className="space-y-16">
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  2023 — 2024
+                  {t.edu1Date}
                 </p>
                 <h3 className="text-xl font-bold">
-                  Pós-Graduação em Arquitetura de Software
+                  {t.edu1Title}
                 </h3>
                 <p className="text-lg text-foreground/60 leading-relaxed">
-                  FIAP
+                  {t.edu1Institution}
                 </p>
               </div>
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  2019 — 2022
+                  {t.edu2Date}
                 </p>
                 <h3 className="text-xl font-bold">
-                  Análise e Desenvolvimento de Sistemas
+                  {t.edu2Title}
                 </h3>
                 <p className="text-lg text-foreground/60 leading-relaxed">
-                  Universidade Positivo
+                  {t.edu2Institution}
                 </p>
               </div>
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  2015
+                  {t.edu3Date}
                 </p>
                 <h3 className="text-xl font-bold">
-                  BEPiD — Brazil Educational Program for iOS Development
+                  {t.edu3Title}
                 </h3>
                 <p className="text-lg text-foreground/60 leading-relaxed">
-                  Pontifícia Universidade Católica do Paraná
+                  {t.edu3Institution}
                 </p>
               </div>
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  2007 — 2009
+                  {t.edu4Date}
                 </p>
                 <h3 className="text-xl font-bold">
-                  Técnico em Informática
+                  {t.edu4Title}
                 </h3>
                 <p className="text-lg text-foreground/60 leading-relaxed">
-                  Faculdade de Tecnologia Opet
+                  {t.edu4Institution}
                 </p>
               </div>
             </div>
@@ -468,18 +372,18 @@ export default function CVPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto space-y-16">
             <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight">
-              Habilidades.
+              {t.skillsHeading}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  Engenharia de IA
+                  {t.skillCat1}
                 </p>
                 <ul className="space-y-3 text-lg text-foreground/60 leading-relaxed">
                   <li>LangChain / LangGraph</li>
                   <li>RAG</li>
                   <li>AI Agents</li>
-                  <li>Engenharia de Contexto</li>
+                  <li>{t.skillContextEngineering}</li>
                   <li>Evals</li>
                   <li>Tools / MCPs / Skills</li>
                   <li>LLMs (OpenAI, Anthropic, Google)</li>
@@ -487,27 +391,27 @@ export default function CVPage() {
               </div>
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  Back-end & Infra
+                  {t.skillCat2}
                 </p>
                 <ul className="space-y-3 text-lg text-foreground/60 leading-relaxed">
                   <li>Python / FastAPI</li>
                   <li>Node.js / TypeScript</li>
                   <li>PostgreSQL / MongoDB / Redis</li>
-                  <li>RabbitMQ / Mensageria</li>
+                  <li>{t.skillMessaging}</li>
                   <li>Docker / Kubernetes</li>
                   <li>CI/CD / DevOps</li>
-                  <li>Observabilidade (Prometheus, Grafana)</li>
+                  <li>{t.skillObservability}</li>
                 </ul>
               </div>
               <div className="space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground/30">
-                  Front-end & Arquitetura
+                  {t.skillCat3}
                 </p>
                 <ul className="space-y-3 text-lg text-foreground/60 leading-relaxed">
                   <li>React / Next.js</li>
-                  <li>Arquitetura de Software</li>
-                  <li>Design de APIs</li>
-                  <li>Sistemas Distribuídos</li>
+                  <li>{t.skillSoftwareArch}</li>
+                  <li>{t.skillAPIDesign}</li>
+                  <li>{t.skillDistributed}</li>
                   <li>TDD</li>
                   <li>Cloud Computing</li>
                 </ul>
@@ -522,17 +426,17 @@ export default function CVPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center space-y-8">
             <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight">
-              Vamos conversar.
+              {t.contactHeading}
             </h2>
             <p className="text-lg text-foreground/60 leading-relaxed">
-              Interessado em colaborar ou saber mais? Entre em contato.
+              {t.contactSubtitle}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
                 href="mailto:felipe@pine.net.br"
                 className="inline-block bg-primary text-white text-sm font-semibold uppercase tracking-widest px-8 py-4 hover:opacity-80 transition-opacity"
               >
-                Enviar E-mail
+                {t.contactEmail}
               </a>
               <a
                 href="https://wa.me/5541989015115"
@@ -549,6 +453,14 @@ export default function CVPage() {
                 className="inline-block border border-foreground/20 text-sm font-semibold uppercase tracking-widest px-8 py-4 hover:opacity-60 transition-opacity"
               >
                 LinkedIn
+              </a>
+              <a
+                href="https://medium.com/@souzantero"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block border border-foreground/20 text-sm font-semibold uppercase tracking-widest px-8 py-4 hover:opacity-60 transition-opacity"
+              >
+                Blog
               </a>
             </div>
           </div>
@@ -594,7 +506,16 @@ export default function CVPage() {
                 WhatsApp
               </a>
               <span className="hidden sm:inline">|</span>
-              <span>Felipe Antero — 2026</span>
+              <a
+                href="https://medium.com/@souzantero"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-foreground transition-colors"
+              >
+                Blog
+              </a>
+              <span className="hidden sm:inline">|</span>
+              <span>{t.footerName}</span>
             </div>
           </div>
         </div>
