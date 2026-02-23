@@ -2,6 +2,7 @@
 
 import { Logo } from "@/components/logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { PDFDownloadButton } from "@/components/pdf-download-button";
 import { useLocale } from "@/lib/i18n";
 
 export default function CVPage() {
@@ -15,6 +16,7 @@ export default function CVPage() {
           <Logo size="md" />
           <div className="flex items-center gap-6">
             <LanguageSwitcher />
+            <PDFDownloadButton />
             <a
               href="#contato"
               className="text-sm font-semibold uppercase tracking-widest hover:opacity-60 transition-opacity"
@@ -61,7 +63,7 @@ export default function CVPage() {
             <div className="space-y-6 text-lg text-foreground/60 leading-relaxed">
               <p>{t.aboutP1}</p>
               <p>{t.aboutP2}</p>
-              <p>{t.aboutP3}</p>
+              <p className="print:break-before-page">{t.aboutP3}</p>
               <p>
                 <span className="text-foreground/80 font-medium">
                   {t.aboutSkill1Label}
@@ -87,7 +89,7 @@ export default function CVPage() {
       </section>
 
       {/* Projetos */}
-      <section className="py-28 md:py-40 border-t border-foreground/10">
+      <section className="py-28 md:py-40 border-t border-foreground/10 print:break-before-page">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto space-y-16">
             <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight">
@@ -232,7 +234,7 @@ export default function CVPage() {
       </section>
 
       {/* Experiência */}
-      <section className="py-28 md:py-40 border-t border-foreground/10">
+      <section className="py-28 md:py-40 border-t border-foreground/10 print:break-before-page">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto space-y-16">
             <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight">
@@ -311,7 +313,7 @@ export default function CVPage() {
       </section>
 
       {/* Formação */}
-      <section className="py-28 md:py-40 border-t border-foreground/10">
+      <section className="py-28 md:py-40 border-t border-foreground/10 print:break-before-page">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto space-y-16">
             <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight">

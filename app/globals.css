@@ -76,3 +76,48 @@
     @apply bg-background text-foreground;
   }
 }
+
+@media print {
+  html,
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    background: var(--background) !important;
+  }
+
+  header,
+  footer {
+    display: none !important;
+  }
+
+  #contato {
+    display: block !important;
+  }
+
+  section {
+    padding-top: 1.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  /* Keep blocks together and ensure top spacing on page breaks */
+  .space-y-16 > div,
+  .space-y-4,
+  p {
+    break-inside: avoid;
+    padding-top: 0.75rem;
+  }
+
+  p {
+    orphans: 4;
+    widows: 4;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .grid {
+    break-inside: avoid;
+  }
+}

@@ -175,6 +175,10 @@ export const messages = {
     contactSubtitle: "Interessado em colaborar ou saber mais? Entre em contato.",
     contactEmail: "Enviar E-mail",
 
+    // PDF
+    pdfDownload: "PDF ↓",
+    pdfAriaLabel: "Baixar currículo em PDF",
+
     // Footer
     footerName: "Felipe Antero — 2026",
   },
@@ -303,6 +307,10 @@ export const messages = {
     contactSubtitle:
       "Interested in collaborating or learning more? Get in touch.",
     contactEmail: "Send E-mail",
+
+    // PDF
+    pdfDownload: "PDF ↓",
+    pdfAriaLabel: "Download resume as PDF",
 
     // Footer
     footerName: "Felipe Antero — 2026",
