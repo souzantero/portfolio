@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { PDFDownloadButton } from "@/components/pdf-download-button";
@@ -17,6 +18,12 @@ export default function CVPage() {
           <div className="flex items-center gap-6">
             <LanguageSwitcher />
             <PDFDownloadButton />
+            <Link
+              href="/blog"
+              className="text-sm font-semibold uppercase tracking-widest hover:opacity-60 transition-opacity"
+            >
+              Blog
+            </Link>
             <a
               href="#contato"
               className="text-sm font-semibold uppercase tracking-widest hover:opacity-60 transition-opacity"
