@@ -463,14 +463,12 @@ export default function CVPage() {
               >
                 LinkedIn
               </a>
-              <a
-                href="https://medium.com/@souzantero"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/blog"
                 className="inline-block border border-foreground/20 text-sm font-semibold uppercase tracking-widest px-8 py-4 hover:opacity-60 transition-opacity"
               >
                 Blog
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -515,14 +513,12 @@ export default function CVPage() {
                 WhatsApp
               </a>
               <span className="hidden sm:inline">|</span>
-              <a
-                href="https://medium.com/@souzantero"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/blog"
                 className="hover:text-foreground transition-colors"
               >
                 Blog
-              </a>
+              </Link>
               <span className="hidden sm:inline">|</span>
               <span>{t.footerName}</span>
             </div>
