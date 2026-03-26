@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Logo } from "@/components/logo";
-import { LanguageSwitcher } from "@/components/language-switcher";
-import { PDFDownloadButton } from "@/components/pdf-download-button";
+import { Header } from "@/components/header";
 import { useLocale } from "@/lib/i18n";
 
 export default function CVPage() {
@@ -11,28 +9,13 @@ export default function CVPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Header */}
-      <header className="border-b border-foreground/10">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Logo size="md" />
-          <div className="flex items-center gap-6">
-            <LanguageSwitcher />
-            <PDFDownloadButton />
-            <Link
-              href="/blog"
-              className="text-sm font-semibold uppercase tracking-widest hover:opacity-60 transition-opacity"
-            >
-              Blog
-            </Link>
-            <a
-              href="#contato"
-              className="text-sm font-semibold uppercase tracking-widest hover:opacity-60 transition-opacity"
-            >
-              {t.headerContact}
-            </a>
-          </div>
-        </div>
-      </header>
+      <Header
+        showPdf
+        navItems={[
+          { label: "Blog", href: "/blog" },
+          { label: t.headerContact, href: "#contato", isAnchor: true },
+        ]}
+      />
 
       {/* Hero */}
       <section className="py-28 md:py-40">

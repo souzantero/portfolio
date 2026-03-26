@@ -2,8 +2,7 @@
 
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { Logo } from "@/components/logo";
-import { LanguageSwitcher } from "@/components/language-switcher";
+import { Header } from "@/components/header";
 import { useLocale } from "@/lib/i18n";
 import { getPostBySlug } from "@/data/posts";
 
@@ -32,22 +31,12 @@ export default function BlogPostPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-foreground/10">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/">
-            <Logo size="md" />
-          </Link>
-          <div className="flex items-center gap-6">
-            <LanguageSwitcher />
-            <Link
-              href="/blog"
-              className="text-sm font-semibold uppercase tracking-widest hover:opacity-60 transition-opacity"
-            >
-              Blog
-            </Link>
-          </div>
-        </div>
-      </header>
+      <Header
+        logoLink="/"
+        navItems={[
+          { label: "Blog", href: "/blog" },
+        ]}
+      />
 
       <article className="py-28 md:py-40">
         <div className="container mx-auto px-4">

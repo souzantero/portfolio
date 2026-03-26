@@ -1,7 +1,6 @@
 "use client";
 
-import { Logo } from "@/components/logo";
-import { LanguageSwitcher } from "@/components/language-switcher";
+import { Header } from "@/components/header";
 import { useLocale } from "@/lib/i18n";
 import { posts } from "@/data/posts";
 import Link from "next/link";
@@ -11,22 +10,12 @@ export default function BlogPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-foreground/10">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/">
-            <Logo size="md" />
-          </Link>
-          <div className="flex items-center gap-6">
-            <LanguageSwitcher />
-            <Link
-              href="/"
-              className="text-sm font-semibold uppercase tracking-widest hover:opacity-60 transition-opacity"
-            >
-              {t.headerContact}
-            </Link>
-          </div>
-        </div>
-      </header>
+      <Header
+        logoLink="/"
+        navItems={[
+          { label: t.headerContact, href: "/" },
+        ]}
+      />
 
       <section className="py-28 md:py-40">
         <div className="container mx-auto px-4">
